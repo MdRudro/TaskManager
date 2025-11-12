@@ -12,7 +12,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Header Section -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -26,8 +25,8 @@
                 android:layout_centerVertical="true"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:src="@android:drawable/ic_menu_revert"
-                android:tint="#6366F1"
-                android:contentDescription="Back" />
+                android:contentDescription="Back"
+                app:tint="#000000" />
 
             <TextView
                 android:id="@+id/tvTitle"
@@ -41,7 +40,6 @@
 
         </RelativeLayout>
 
-        <!-- Task Title Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -169,7 +167,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:src="@android:drawable/ic_menu_today"
-                            android:tint="#6366F1"
+                            android:tint="#000000"
                             android:layout_marginEnd="10dp" />
 
                         <TextView
@@ -188,7 +186,7 @@
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:src="@android:drawable/arrow_down_float"
-                        android:tint="#9CA3AF" />
+                        app:tint="#000000" />
 
                 </RelativeLayout>
 
@@ -243,7 +241,7 @@
                     android:id="@+id/checkboxCompleted"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:buttonTint="#6366F1"
+                    android:buttonTint="#1D21E6"
                     android:scaleX="1.2"
                     android:scaleY="1.2" />
 
@@ -256,7 +254,6 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <!-- Save Button -->
         <Button
             android:id="@+id/btnSaveTask"
             android:layout_width="match_parent"

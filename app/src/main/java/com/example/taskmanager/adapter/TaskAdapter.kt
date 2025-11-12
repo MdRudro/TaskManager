@@ -40,7 +40,6 @@ class TaskAdapter(
         holder.binding.tvTaskDate.text = task.dueDate
         holder.binding.checkboxTask.isChecked = task.isCompleted
 
-        // Strikethrough for completed tasks
         if (task.isCompleted) {
             holder.binding.tvTaskTitle.paintFlags =
                 holder.binding.tvTaskTitle.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
@@ -53,27 +52,25 @@ class TaskAdapter(
             holder.binding.tvTaskDescription.alpha = 1f
         }
 
-        // Checkbox click listener
+
         holder.binding.checkboxTask.setOnClickListener {
             listener.onTaskStatusChanged(task, holder.binding.checkboxTask.isChecked)
         }
 
-        // Edit button click listener
+
         holder.binding.btnEditTask.setOnClickListener {
             listener.onEditClick(task)
         }
 
-        // Delete button click listener
         holder.binding.btnDeleteTask.setOnClickListener {
             listener.onDeleteClick(task)
         }
 
-        // Card click listener (optional - for viewing details)
+
         holder.binding.root.setOnClickListener {
             listener.onTaskClick(task)
         }
 
-        // Long click listener (kept for backward compatibility)
         holder.binding.root.setOnLongClickListener {
             listener.onTaskLongClick(task)
             true

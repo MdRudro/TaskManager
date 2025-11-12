@@ -83,7 +83,6 @@ class AddTaskActivity : AppCompatActivity() {
         val datePickerDialog = DatePickerDialog(
             this,
             { view, selectedYear, selectedMonth, selectedDay ->
-                // Format date nicely
                 calendar.set(selectedYear, selectedMonth, selectedDay)
                 val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
                 selectedDate = dateFormat.format(calendar.time)
@@ -102,7 +101,6 @@ class AddTaskActivity : AppCompatActivity() {
         val title = binding.etTaskTitle.text.toString().trim()
         val desc = binding.etTaskDesc.text.toString().trim()
 
-        // Validation
         if (title.isEmpty()) {
             binding.etTaskTitle.error = "Please enter task title"
             binding.etTaskTitle.requestFocus()

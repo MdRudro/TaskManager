@@ -52,11 +52,11 @@ class MainActivity : AppCompatActivity() {
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         adapter = TaskAdapter(taskList, object : TaskAdapter.TaskClickListener {
             override fun onTaskClick(task: Task) {
-                // Optional: Show task details or nothing
+
             }
 
             override fun onTaskLongClick(task: Task) {
-                // Optional: Keep for additional functionality
+
             }
 
             override fun onTaskStatusChanged(task: Task, isCompleted: Boolean) {
@@ -90,7 +90,6 @@ class MainActivity : AppCompatActivity() {
                 val query = s.toString()
                 searchTasks(query)
 
-                // Show/hide clear button
                 binding.btnClearSearch.visibility = if (query.isNotEmpty()) View.VISIBLE else View.GONE
             }
 
@@ -128,11 +127,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateUI() {
-        // Update task count
         val totalTasks = dao.getAllTasks().size
         binding.tvTaskCount.text = "$totalTasks ${if (totalTasks == 1) "task" else "tasks"}"
 
-        // Show/hide empty state
         if (taskList.isEmpty()) {
             binding.emptyStateLayout.visibility = View.VISIBLE
             binding.recyclerView.visibility = View.GONE
@@ -166,7 +163,6 @@ class MainActivity : AppCompatActivity() {
         val dialog = builder.create()
         dialog.show()
 
-        // Customize button colors
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(resources.getColor(android.R.color.holo_red_dark))
     }
 }

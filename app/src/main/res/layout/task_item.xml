@@ -17,7 +17,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Top Section with Checkbox and Action Buttons -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -30,7 +29,7 @@
                 android:layout_height="28dp"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
-                android:buttonTint="#6366F1"
+                android:buttonTint="#646464"
                 android:scaleX="1.1"
                 android:scaleY="1.1" />
 
@@ -64,7 +63,6 @@
 
             </LinearLayout>
 
-            <!-- Content Section -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -103,7 +101,6 @@
 
         </RelativeLayout>
 
-        <!-- Bottom Section with Date Badge -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
@@ -136,15 +133,15 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@android:drawable/ic_menu_today"
-                    android:tint="#F59E0B"
-                    android:layout_marginEnd="5dp" />
+                    android:layout_marginEnd="5dp"
+                    app:tint="#000000" />
 
                 <TextView
                     android:id="@+id/tvTaskDate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Due Date"
-                    android:textColor="#F59E0B"
+                    android:textColor="#7C7575"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
