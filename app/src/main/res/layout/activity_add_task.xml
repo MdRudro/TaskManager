@@ -10,6 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:background="#F6F6F6"
         android:padding="20dp">
 
         <RelativeLayout
@@ -26,7 +27,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:src="@android:drawable/ic_menu_revert"
                 android:contentDescription="Back"
-                app:tint="#000000" />
+                app:tint="#F6F6F6" />
 
             <TextView
                 android:id="@+id/tvTitle"
@@ -167,8 +168,8 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:src="@android:drawable/ic_menu_today"
-                            android:tint="#000000"
-                            android:layout_marginEnd="10dp" />
+                            android:layout_marginEnd="10dp"
+                            app:tint="#000000" />
 
                         <TextView
                             android:id="@+id/tvSelectedDate"
@@ -259,7 +260,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="24dp"
-            android:background="@drawable/button_primary_background"
+            android:backgroundTint="@color/cardview_dark_background"
             android:text="Save Task"
             android:textColor="#FFFFFF"
             android:textSize="16sp"
