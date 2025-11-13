@@ -49,6 +49,7 @@
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:src="@android:drawable/ic_menu_edit"
                     android:padding="6dp"
+                    android:tint="@color/black"
                     android:contentDescription="Edit Task"
                     android:layout_marginEnd="3dp" />
 
@@ -59,6 +60,7 @@
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:src="@android:drawable/ic_menu_delete"
                     android:padding="6dp"
+                    android:tint="@color/black"
                     android:contentDescription="Delete Task" />
 
             </LinearLayout>

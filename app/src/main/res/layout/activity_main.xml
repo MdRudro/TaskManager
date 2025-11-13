@@ -3,77 +3,69 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F9FAFB">
+    android:background="#F8FAFC">
 
     <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF"
+        android:background="@drawable/gradient_appbar"
         app:elevation="0dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="My Tasks"
+                android:textColor="#FFFFFF"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.03"
+                android:fontFamily="@font/aladin"/>
+
+            <TextView
+                android:id="@+id/tvTaskCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="0 tasks"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:background="@drawable/task_count_chip" />
+        </RelativeLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#B1B0B0"
-            android:orientation="vertical">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:text="My Tasks"
-                    android:textColor="#FFFFFF"
-                    android:textSize="26sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.01" />
-
-                <TextView
-                    android:id="@+id/tvTaskCount"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:text="0 tasks"
-                    android:textColor="#000000"
-                    android:textSize="14sp"
-                    android:background="@drawable/count_badge_background"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp"
-                    android:paddingTop="6dp"
-                    android:paddingBottom="6dp" />
-
-            </RelativeLayout>
+            android:padding="14dp"
+            android:background="#0D0A196F">
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginBottom="16dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="1dp"
-                app:cardBackgroundColor="#F3F4F6">
+                android:layout_height="48dp"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
-                    android:padding="12dp">
+                    android:paddingHorizontal="14dp">
 
                     <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:src="@android:drawable/ic_menu_search"
-                        android:layout_marginEnd="10dp"
-                        app:tint="#9CA3AF" />
+                        app:tint="#9CA3AF"
+                        android:layout_marginEnd="10dp"/>
 
                     <EditText
                         android:id="@+id/searchEditText"
@@ -81,41 +73,39 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:background="@android:color/transparent"
-                        android:hint="Search tasks..."
-                        android:textColorHint="#9CA3AF"
+                        android:hint="Search your tasks..."
+                        android:textColorHint="#A1A1AA"
                         android:textColor="#1F2937"
                         android:textSize="15sp"
                         android:inputType="text"
-                        android:imeOptions="actionSearch"
-                        android:maxLines="1" />
+                        android:imeOptions="actionSearch" />
 
                     <ImageButton
                         android:id="@+id/btnClearSearch"
                         android:layout_width="28dp"
                         android:layout_height="28dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:src="@android:drawable/ic_menu_close_clear_cancel"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Clear"
                         android:visibility="gone"
-                        android:contentDescription="Clear Search"
-                        app:tint="#9CA3AF" />
-
+                        app:tint="#9CA3AF"/>
                 </LinearLayout>
 
             </androidx.cardview.widget.CardView>
-
         </LinearLayout>
-
     </com.google.android.material.appbar.AppBarLayout>
+
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:clipToPadding="false"
         android:paddingTop="8dp"
-        android:background="#F6F6F6"
-        android:paddingBottom="88dp"
+        android:paddingBottom="100dp"
+        android:clipToPadding="false"
+        android:background="#FDFDFD"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
 
     <LinearLayout
         android:id="@+id/emptyStateLayout"
@@ -130,27 +120,27 @@
             android:layout_width="120dp"
             android:layout_height="120dp"
             android:src="@android:drawable/ic_menu_agenda"
-            android:alpha="0.5"
-            app:tint="#D1D5DB" />
+            app:tint="#CBD5E1"
+            android:alpha="0.7"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
             android:text="No tasks yet"
             android:textColor="#6B7280"
             android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:layout_marginTop="16dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Tap + to create your first task"
+            android:text="Tap + to create a new task"
             android:textColor="#9CA3AF"
-            android:textSize="14sp" />
-
+            android:textSize="14sp"
+            android:layout_marginTop="6dp"/>
     </LinearLayout>
+
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/addTaskBtn"
@@ -159,10 +149,9 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="24dp"
         android:src="@android:drawable/ic_input_add"
+        android:contentDescription="Add New Task"
         app:tint="#FFFFFF"
-        app:backgroundTint="#888C8C"
-        app:elevation="6dp"
-        app:borderWidth="0dp"
-        android:contentDescription="Add New Task" />
+        app:backgroundTint="#4F46E5"
+        app:elevation="6dp" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
